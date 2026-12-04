@@ -1,0 +1,15 @@
+Message,Expected,Verdict,Score,Reasons,Match
+"Mubarak ho! Aap ne JazzCash lucky draw mein Rs 50,000 jeet liye hain. Apna inaam...",SCAM,SCAM,60,Inaam/jeetnay ka lalach diya gaya hai | CNIC ki malomat mangi gayi hai | Jaldi karne ka pressure dala gaya hai | Mobile account par paisay bhejne ki baat hai,Yes
+"Dear customer, aap ka bank account block ho gaya hai. Account dobara chalu karne...",SCAM,SCAM,55,"OTP ya PIN manga gaya hai, asal bank kabhi nahi mangta | Account ya SIM band honay ki dhamki hai | Bank ka naam istemal hua hai, number check karna hoga",Yes
+Aap ka parcel customs mein ruk gaya hai. Rs 850 processing fee Easypaisa par bhe...,SCAM,SCAM,60,Ajnabi link par click karne ko kaha gaya hai | Mobile account par paisay bhejne ki baat hai | Pehle paisay bhejne ko kaha gaya hai (advance fee fraud) | Parcel/customs ke naam par dara ya lalach hai,Yes
+Ghar bethay part time job! Rozana 3000 se 5000 kamayein. Sirf Rs 1000 registrati...,SCAM,SCAM,50,Jaldi karne ka pressure dala gaya hai | Pehle paisay bhejne ko kaha gaya hai (advance fee fraud) | Ghar bethay kamai wali job ka jhansa hai,Yes
+Bank Alfalah security team: aap ke account se mashkook transaction hui hai. Veri...,SCAM,SCAM,50,"OTP ya PIN manga gaya hai, asal bank kabhi nahi mangta | Bank ka naam istemal hua hai, number check karna hoga | Bank ya security team ban kar baat ki gayi hai, number asal hai ya nahi check karein",Yes
+Invest karein aur paisay double! Sirf ek haftay mein 100% munafa. Hazaaron log k...,SCAM,SCAM,45,"Jaldi karne ka pressure dala gaya hai | Bank ka naam istemal hua hai, number check karna hoga | Munafay ka wada hai, asal investment mein guarantee nahi hoti | Paisay double karne ka wada hai",Yes
+Muft! Har roz 10 GB free internet aur 500 free balance. Bas is link par click ka...,SCAM,SCAM,40,Ajnabi link par click karne ko kaha gaya hai | Muft balance/internet ka lalach hai | Apni malomat ya number darj karne ko kaha gaya hai,Yes
+"Salam Ahmed, kal university ki class 10 baje hai. Assignment ki file bhej dena j...",SAFE,LIKELY SAFE,0,Koi mashhoor red flag nahi mila,Yes
+Ammi ne kaha hai ke aate hue doodh aur anday le ana. Paisay mein ne table par ra...,SAFE,LIKELY SAFE,0,Koi mashhoor red flag nahi mila,Yes
+"Sir Owais ki class kal cancel hai, aglay haftay extra class hogi. Group mein sab...",SAFE,LIKELY SAFE,0,Koi mashhoor red flag nahi mila,Yes
+Aap ka order dispatch ho gaya hai. Rider kal dopahar tak pahuncha dega. Cash on ...,SAFE,LIKELY SAFE,0,Koi mashhoor red flag nahi mila,Yes
+"Beta kal tumhari khala ke ghar dawat hai, 8 baje sab pohanch jana. Mithaas lete ...",SAFE,LIKELY SAFE,0,Koi mashhoor red flag nahi mila,Yes
+Aap ki SIM ki verification baaki hai. Malomat ki tasdeeq ke liye qareebi franchi...,SUSPICIOUS,SUSPICIOUS (shak hai),15,SIM verification ke naam par rabta karne ko kaha gaya hai,Yes
+"Unknown number: Salam, mein bank se bol raha hun. Aap ke account ki tafseel chec...",SUSPICIOUS,SUSPICIOUS (shak hai),20,"Bank ka naam istemal hua hai, number check karna hoga | Bank ya security team ban kar baat ki gayi hai, number asal hai ya nahi check karein",Yes
