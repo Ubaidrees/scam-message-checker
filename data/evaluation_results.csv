@@ -1,0 +1,49 @@
+message,expected_verdict,predicted_verdict,score,confidence,scam_type,correct
+Mubarak ho aap ne 10 lakh inaam jeet liya processing fee bhejein,SCAM,SCAM,51,82,Prize / lucky draw scam,True
+Main bank security team se bol raha hun OTP bhejein account band ho jayega,SCAM,SCAM,94,82,OTP / bank impersonation fraud,True
+Easypaisa account verify karein PIN code bhejein warna account block ho jayega,SCAM,SCAM,78,82,OTP / bank impersonation fraud,True
+Ghar bethay part time job rozana income 5000 registration fee bhejein,SCAM,SCAM,46,82,Fake job scam,True
+Parcel customs mein ruk gaya hai delivery charges pehle bhejein,SCAM,SCAM,41,82,Parcel / customs scam,True
+Paisay double kar dein guaranteed profit invest karein,SCAM,SCAM,58,82,Investment scam,True
+AnyDesk install karke screen share karein bank masla hal ho jayega,SCAM,SCAM,43,82,Remote access fraud,True
+Free balance jeet liya is link par click karein bit.ly/free123,SCAM,SCAM,82,82,Prize / lucky draw scam,True
+Loan approved hai processing fee advance payment bhejein,SCAM,SCAM,60,82,Fake loan scam,True
+WhatsApp band ho jayega recovery code bhejein foran,SCAM,SCAM,41,82,No clear scam type,True
+SIM verification baaki hai CNIC aur OTP bhejein,SCAM,SCAM,78,82,OTP / bank impersonation fraud,True
+iPhone jeet liya hai voucher ke liye token money bhejein,SCAM,SCAM,69,82,Prize / lucky draw scam,True
+Crypto invest karein daily return guaranteed hai,SCAM,SCAM,50,82,Investment scam,True
+Bijli ka bill na diya connection kat jayega abhi call karein aur payment bhejein,SCAM,SCAM,47,82,Utility bill scam,True
+JazzCash prize winner hain malomat darj karein aur PIN bhejein,SCAM,SCAM,95,82,OTP / bank impersonation fraud,True
+Online earning job hai registration fee aur CNIC bhejein,SCAM,SCAM,72,82,Fake job scam,True
+Account suspend ho jayega password aur verification code bhejein,SCAM,SCAM,64,82,OTP / bank impersonation fraud,True
+Lottery winner hain inaam lene ke liye advance fee bhejein,SCAM,SCAM,51,82,Prize / lucky draw scam,True
+Courier parcel hold hai customs fee bhejein link par click karein,SCAM,SCAM,61,82,Parcel / customs scam,True
+Trading signal se paisay double guaranteed munafa milega,SCAM,SCAM,70,82,Investment scam,True
+Aap ka parcel delivery ke liye tayyar hai tafseel bhejein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),29,68,Parcel / customs scam,True
+Bank account verification baaki hai official branch se rabta karein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),25,68,No clear scam type,True
+Limited offer hai foran rabta karein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),11,68,No clear scam type,True
+Free internet offer ke liye number darj karein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),29,68,No clear scam type,True
+Investment profit ki malomat ke liye rabta karein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),16,68,Investment scam,True
+CNIC ki copy admission form ke liye bhejein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),22,68,No clear scam type,True
+Loan ki malomat chahiye to form bhar dein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),10,68,Fake loan scam,True
+Easypaisa account ki tafseel bhejein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),24,68,Mobile account fraud,True
+Urgent meeting hai foran call karein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),11,68,No clear scam type,True
+Gift voucher offer hai malomat bhejein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),10,68,No clear scam type,True
+Gas bill ki malomat check karein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),14,68,Utility bill scam,True
+Crypto market par webinar hai registration karein,SUSPICIOUS (shak hai),SUSPICIOUS (shak hai),12,68,Investment scam,True
+Assalamualaikum kal class 9 baje hai notebook le aana,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Ammi main university se nikal gaya hun ghar aa raha hun,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Meeting kal 3 baje library mein hai,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Aap ka order kal deliver ho jayega shukriya,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Exam ka syllabus group mein bhej diya hai,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Dost kal cricket match khelnay chalein,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Assignment ki last date Friday hai,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Khana tayyar hai dastarkhwan par aa jayein,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Train 6 baje rawana hogi station time par pohanchna,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Project presentation ki slides tayyar hain,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Kal barish ka imkan hai chatri le lena,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Doctor ki appointment Monday ko hai,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Book fair university mein lag raha hai,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Meri birthday party Saturday ko hai zaroor aana,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Class notes ka PDF bhej raha hun parh lena,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True
+Ghar ka rashan list mein likh diya hai,LIKELY SAFE,LIKELY SAFE,0,82,No clear scam type,True

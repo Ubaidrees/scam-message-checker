@@ -3,3 +3,7 @@ pandas
 groq
 python-dotenv
 langgraph
+fastapi
+uvicorn
+pydantic
+pytest
