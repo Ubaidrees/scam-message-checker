@@ -55,3 +55,21 @@ rules checker se chalti hai.
 - Python basics: functions, regex, dictionaries - rules checker
 - Pandas: sample results ki table aur CSV
 - Streamlit jaisi chhoti app mein poora flow jorna
+
+## LangGraph multi-agent workflow
+
+Sir ki requirement ke mutabiq app ab LangGraph workflow use karti hai. `graph.py` mein har agent ek node hai aur `ScamState` un ke darmiyan shared state hai:
+
+```text
+Intake Agent
+-> Link and Phone Analyzer
+-> Rules Agent
+-> LLM Analysis Agent (sirf Groq key ho to)
+-> Risk Scoring Agent
+-> Safety Advisor Agent
+-> Report Agent
+```
+
+Conditional edge rules ke baad decide karta hai ke LLM node chalega ya graph direct scoring par jayega. Groq key na ho ya API fail ho jaye to rules fallback se final report ban jati hai, demo rukta nahi.
+
+App final report mein verdict, score, scam type, reasons, safety steps aur LangGraph agent flow dikhati hai.

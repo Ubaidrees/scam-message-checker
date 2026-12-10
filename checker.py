@@ -68,7 +68,7 @@ def llm_check(message: str) -> dict:
         "You are a fraud detection expert for Pakistan. Read this message "
         "(can be Urdu, Roman Urdu or English) and reply ONLY with JSON: "
         '{"verdict": "SCAM" or "SUSPICIOUS (shak hai)" or "LIKELY SAFE", '
-        '"score": 0-100, "reasons": ["reason in Roman Urdu", ...]}. '
+        '"score": 0-100, "scam_type": "short scam type", "reasons": ["reason in Roman Urdu", ...]}. '
         "Think of OTP fraud, prize scams, Easypaisa/JazzCash fraud, parcel "
         f"scams and fake jobs.\n\nMessage: {message}"
     )

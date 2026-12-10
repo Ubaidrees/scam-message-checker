@@ -5,7 +5,7 @@ score aur wajah ke sath.
 """
 import streamlit as st
 
-from checker import check_message
+from graph import check_message_with_graph
 
 st.set_page_config(page_title="Scam Message Checker", page_icon="🛡️")
 st.title("🛡️ Scam Message Checker")
@@ -21,7 +21,7 @@ if st.button("Check karo"):
     if not message.strip():
         st.warning("Pehle message to likho.")
     else:
-        result = check_message(message)
+        result = check_message_with_graph(message)
         verdict = result["verdict"]
         if verdict == "SCAM":
             st.error(f"🚨 {verdict} - Score: {result['score']}/100")
@@ -30,11 +30,21 @@ if st.button("Check karo"):
         else:
             st.success(f"✅ {verdict} - Score: {result['score']}/100")
         st.progress(result["score"] / 100)
+        st.write(f"**Scam type:** {result.get('scam_type', 'Unknown')}")
         st.subheader("Wajah (reasons)")
         for reason in result["reasons"]:
             st.write("- ", reason)
+        st.subheader("Ab kya karein?")
+        for step in result.get("safety_steps", []):
+            st.write("- ", step)
+        with st.expander("LangGraph agent flow"):
+            st.write(" -> ".join(result.get("agent_trace", [])))
+            st.write(f"Language: {result.get('language', 'Unknown')}")
+            st.write(f"Rules score: {result.get('rules_score', 0)}/100")
+            if result.get("llm_available"):
+                st.write(f"LLM score: {result.get('llm_score', 0)}/100")
         st.caption(f"Tareeqa: {result['method']} "
-                   "(LLM key ho to LLM, warna rules fallback)")
+                   "(LangGraph workflow, LLM key ho to LLM, warna rules fallback)")
 
 st.divider()
 st.caption(
