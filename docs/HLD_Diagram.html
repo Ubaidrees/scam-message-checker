@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ScamShield AI - High-Level Design</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#0b1026,#172554 55%,#312e81);color:#fff;padding:28px;min-height:100vh}
+h1{font-size:40px;text-align:center}
+.sub{text-align:center;color:#c7d2fe;font-size:19px;margin:6px 0 22px}
+.row{display:flex;gap:16px;justify-content:center;align-items:stretch;margin-bottom:14px}
+.box{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:16px 20px;text-align:center;min-width:280px}
+.box h2{font-size:23px}
+.box p{color:#dbeafe;font-size:16px;margin-top:4px}
+.arrow{text-align:center;font-size:30px;color:#fbbf24;line-height:1;margin:2px 0 10px}
+.graph{border:3px solid #f59e0b;border-radius:22px;padding:20px 22px;background:rgba(0,0,0,.25);max-width:1500px;margin:0 auto}
+.graph>h2{text-align:center;font-size:27px;color:#fde68a;margin-bottom:4px}
+.graph>.note{text-align:center;color:#e0e7ff;font-size:16px;margin-bottom:16px}
+.group{font-size:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;margin:10px 0 8px}
+.agents{display:flex;gap:12px;align-items:stretch}
+.agent{flex:1;background:linear-gradient(160deg,#1d4ed8,#6d28d9);border-radius:14px;padding:14px 10px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.agent.green{background:linear-gradient(160deg,#047857,#0f766e)}
+.agent.pink{background:linear-gradient(160deg,#be185d,#7c3aed)}
+.agent h3{font-size:20px}
+.agent p{font-size:15px;color:#e0e7ff;margin-top:5px;line-height:1.35}
+.arr{align-self:center;font-size:26px;color:#fbbf24;font-weight:bold}
+.cond{text-align:center;color:#fde68a;font-size:16px;margin-top:8px}
+.bottom{display:flex;gap:16px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.small{min-width:250px}
+.small h2{font-size:20px}
+.foot{text-align:center;color:#c7d2fe;margin-top:18px;font-size:16px}
+</style></head><body>
+<h1>ScamShield AI: High-Level Design</h1>
+<div class="sub">LangGraph Multi-Agent Fraud Message Intelligence System</div>
+
+<div class="row">
+  <div class="box"><h2>User</h2><p>(suspicious SMS / WhatsApp message paste karta hai)</p></div>
+</div>
+<div class="arrow">&#8595;</div>
+<div class="row">
+  <div class="box"><h2>Streamlit UI</h2><p>(message check, batch, dashboard, architecture)</p></div>
+  <div class="box"><h2>FastAPI</h2><p>(dusri apps ke liye API, JSON result)</p></div>
+</div>
+<div class="arrow">&#8595;</div>
+
+<div class="graph">
+  <h2>LangGraph Workflow: 9 Agents</h2>
+  <div class="note">Har agent ek kaam karta hai aur shared state (common file) aglay agent ko de deta hai</div>
+
+  <div class="group">Step 1: Message ko samajhna</div>
+  <div class="agents">
+    <div class="agent"><h3>1. Intake Agent</h3><p>(message saaf karta hai, language pehchanta hai)</p></div><div class="arr">&#8594;</div>
+    <div class="agent"><h3>2. Entity Analyzer</h3><p>(link, number, amount, bank naam, OTP/PIN nikalta hai)</p></div><div class="arr">&#8594;</div>
+    <div class="agent"><h3>3. URL Risk Agent</h3><p>(link aur domain check karta hai, fake site pakarta hai)</p></div>
+  </div>
+  <div class="arrow">&#8595;</div>
+
+  <div class="group">Step 2: Fraud pakarna</div>
+  <div class="agents">
+    <div class="agent green"><h3>4. Rules Agent</h3><p>(26 fraud nishaniyan check karta hai, evidence banata hai)</p></div><div class="arr">&#8594;</div>
+    <div class="agent green"><h3>5. LLM Analysis Agent</h3><p>(Groq AI se message ka matlab aur context samajhta hai)</p></div><div class="arr">&#8594;</div>
+    <div class="agent green"><h3>6. Critic Agent</h3><p>(Rules aur LLM ka result compare karta hai)</p></div>
+  </div>
+  <div class="cond">Conditional edge: Groq key ho to LLM Agent chalta hai, warna graph seedha Critic par jata hai (offline fallback)</div>
+  <div class="arrow">&#8595;</div>
+
+  <div class="group">Step 3: Final report</div>
+  <div class="agents">
+    <div class="agent pink"><h3>7. Risk Scoring Agent</h3><p>(final score 0-100 aur verdict banata hai)</p></div><div class="arr">&#8594;</div>
+    <div class="agent pink"><h3>8. Safety Advisor</h3><p>(user ko batata hai ab kya karna hai)</p></div><div class="arr">&#8594;</div>
+    <div class="agent pink"><h3>9. Report Agent</h3><p>(Roman Urdu mein final explanation likhta hai)</p></div>
+  </div>
+</div>
+
+<div class="arrow" style="margin-top:12px">&#8595;</div>
+<div class="bottom">
+  <div class="box small"><h2>Final Result</h2><p>(SCAM / SUSPICIOUS / LIKELY SAFE, score, evidence, safety steps)</p></div>
+  <div class="box small"><h2>SQLite History</h2><p>(purane checks save, dashboard ke liye, full message save nahi hota)</p></div>
+  <div class="box small"><h2>Evaluation</h2><p>(48 labelled messages aur automated tests)</p></div>
+</div>
+<div class="foot">Muhammad Ubaid Idrees | Python for AI, Ashri Tech (NASTP) | Sir Owais Rehmani</div>
+</body></html>
