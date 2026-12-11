@@ -32,3 +32,33 @@ Rules score, URL risk, tactic-combination bonus aur LLM score combine hote hain.
 
 ## Failure handling
 LLM key missing ya API fail ho to graph rules workflow se final report banata hai.
+
+## Technical requirements
+| Area | Requirement |
+|---|---|
+| Language | Python 3 |
+| Agent framework | LangGraph StateGraph with shared TypedDict state |
+| UI | Streamlit, projector-readable layout |
+| API | FastAPI with Pydantic request validation |
+| LLM | Groq API, structured JSON response, optional |
+| Storage | Local SQLite database |
+| Data handling | Pandas for batch tables and CSV |
+| Testing | Pytest automated tests and labelled evaluation CSV |
+| Configuration | `.env` for GROQ_API_KEY and GROQ_MODEL |
+
+## Performance and reliability
+- Offline rules analysis should complete immediately for a single message.
+- LLM failure must not break the workflow; the graph falls back to rules.
+- Batch checking is capped at 100 messages to keep the demo responsive.
+- API single-message input is capped at 5000 characters.
+
+## Security requirements
+- Secrets stay in `.env`, never in source code or Git history.
+- The suspicious message is treated as untrusted data in the LLM prompt.
+- Links are analysed by pattern only; they are not opened.
+- Only a 120-character preview, SHA-256 hash and metadata are stored.
+
+## Testing requirements
+- Automated tests cover scam, suspicious and safe verdicts, graph trace and storage.
+- Evaluation uses 48 labelled local messages: 20 scam, 12 suspicious, 16 safe.
+- The 48/48 offline result is a workflow check, not a real-world accuracy claim.

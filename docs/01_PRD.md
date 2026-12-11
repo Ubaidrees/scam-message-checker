@@ -38,3 +38,32 @@ Fraud messages urgency, lalach, dhamki aur brand impersonation use karke OTP, PI
 - Offline workflow complete report de
 - Tests pass hon
 - User ko clear safety action mile
+
+## User stories
+- As a mobile user, I want to paste a suspicious message and immediately know whether it is dangerous.
+- As an elderly user, I want the explanation in simple Roman Urdu, not technical English.
+- As a student, I want to check many messages together for a class demo or awareness activity.
+- As a developer, I want an API so another app can use the same analysis engine.
+- As a presenter, I want demo samples and an agent trace so the workflow can be explained live.
+
+## In scope
+- Urdu, Roman Urdu and English message analysis
+- Prize, OTP, bank impersonation, account-block, fake-job and phishing-link patterns
+- Evidence, tactics, safety steps and entity extraction
+- Batch checking, history dashboard and JSON/CSV export
+- Optional Groq LLM analysis with offline fallback
+
+## Out of scope
+- Automatic reading of phone SMS inbox
+- Official sender verification against bank or telecom databases
+- Opening suspicious links or scanning destination websites
+- Guaranteeing that a message is safe
+- User accounts and public deployment in this version
+
+## Acceptance criteria
+1. A bank OTP fraud sample returns SCAM with evidence and safety steps.
+2. A prize-scam sample returns SCAM and identifies prize lure or phishing tactics.
+3. A normal class message returns LIKELY SAFE.
+4. Without a Groq key, the app still returns a complete report.
+5. Batch mode accepts up to 100 messages and exports results.
+6. History dashboard shows totals and average risk score.
