@@ -169,7 +169,7 @@ evaluation.py                  Local evaluation runner
 data/evaluation_messages.csv    Labelled evaluation messages
 data/evaluation_results.csv     Generated evaluation results
 tests/test_scamshield.py        Automated tests
-docs/                           PRD, TRD, UI/UX, HLD, LLD and viva guide
+docs/                           PRD, TRD, UI/UX, Backend Schema, HLD, LLD and viva guide
 ```
 
 ## Course connection
