@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 
 import pandas as pd
 import streamlit as st
@@ -25,16 +26,23 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    .block-container { max-width: 1220px; padding-top: 2rem; }
+    html, body, [class*="css"] { font-size: 18px; }
     .hero {
-        padding: 1.4rem 1.6rem;
-        border-radius: 18px;
+        padding: 1.8rem 2rem;
+        border-radius: 20px;
         background: linear-gradient(120deg, #102a43, #14532d);
         color: white;
-        margin-bottom: 1rem;
+        margin-bottom: 1.2rem;
     }
-    .hero h1 { margin: 0; font-size: 2.2rem; }
-    .hero p { margin: .45rem 0 0; opacity: .92; }
-    .small-note { opacity: .78; font-size: .92rem; }
+    .hero h1 { margin: 0; font-size: 3rem; line-height: 1.1; }
+    .hero p { margin: .6rem 0 0; font-size: 1.15rem; opacity: .95; }
+    .small-note { opacity: .85; font-size: 1rem !important; }
+    .stTabs [data-baseweb="tab"] { font-size: 1.05rem; padding: .8rem 1rem; }
+    .stButton > button { min-height: 3.4rem; font-size: 1.1rem; font-weight: 700; }
+    [data-testid="stMetricValue"] { font-size: 2rem; }
+    [data-testid="stMetricLabel"] { font-size: 1rem; }
+    textarea { font-size: 1.1rem !important; line-height: 1.6 !important; }
     </style>
     <div class="hero">
       <h1>🛡️ ScamShield AI</h1>
@@ -65,6 +73,15 @@ with st.sidebar:
         "Risk Scoring Agent", "Safety Advisor Agent", "Report Agent",
     ]:
         st.write(f"• {agent}")
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except Exception:
+        pass
+    if os.getenv("GROQ_API_KEY"):
+        st.success("LLM mode: live")
+    else:
+        st.warning("LLM mode: offline rules")
     st.caption("Groq key ho to LLM node chalta hai. Key na ho to offline rules workflow complete report deta hai.")
 
 
