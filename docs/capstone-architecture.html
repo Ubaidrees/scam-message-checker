@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ScamShield AI - Capstone Architecture</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(140deg,#081426,#102a43 55%,#14532d);color:#fff;padding:34px 40px;width:1920px}
+h1{font-size:46px;text-align:center;letter-spacing:.5px}
+.sub{text-align:center;color:#fde68a;font-size:22px;margin:8px 0 24px;font-weight:600}
+.row{display:flex;gap:18px;justify-content:center;align-items:stretch}
+.box{background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.3);border-radius:18px;padding:18px 24px;text-align:center;min-width:400px}
+.box h2{font-size:26px}
+.box p{color:#dbeafe;font-size:18px;margin-top:5px;line-height:1.4}
+.arrow{text-align:center;font-size:34px;color:#fbbf24;line-height:1;margin:6px 0}
+.supervisor{border:3px solid #f59e0b;border-radius:24px;padding:22px 26px;background:rgba(0,0,0,.3);max-width:1760px;margin:0 auto}
+.supervisor>h2{text-align:center;font-size:32px;color:#fde68a}
+.supervisor>.note{text-align:center;color:#e0e7ff;font-size:19px;margin:6px 0 18px}
+.agents{display:flex;gap:14px;align-items:stretch}
+.agent{flex:1;border-radius:16px;padding:18px 14px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.agent.blue{background:linear-gradient(160deg,#1d4ed8,#3730a3)}
+.agent.green{background:linear-gradient(160deg,#047857,#0f766e)}
+.agent.pink{background:linear-gradient(160deg,#be185d,#7c3aed)}
+.agent.grey{background:linear-gradient(160deg,#475569,#1e293b)}
+.agent h3{font-size:23px;line-height:1.25}
+.agent p{font-size:17px;color:#e0e7ff;margin-top:7px;line-height:1.45}
+.agent .tools{margin-top:10px;font-size:15px;color:#fde68a;font-family:Consolas,monospace;line-height:1.5}
+.arr{align-self:center;font-size:30px;color:#fbbf24;font-weight:bold}
+.return{text-align:center;color:#fde68a;font-size:18px;margin-top:14px}
+.bottom{display:flex;gap:18px;justify-content:center;margin-top:4px}
+.small{min-width:400px}
+.small h2{font-size:23px}
+.foot{text-align:center;color:#c7d2fe;margin-top:20px;font-size:18px}
+</style></head><body>
+<h1>ScamShield AI: Final Capstone Architecture</h1>
+<div class="sub">Full-Stack Multi-Agent Application · LangGraph Supervisor · FastAPI · Streamlit</div>
+
+<div class="row">
+  <div class="box"><h2>User</h2><p>(suspicious SMS / WhatsApp message paste karta hai, ya follow-up sawal poochta hai)</p></div>
+</div>
+<div class="arrow">⬇</div>
+<div class="row">
+  <div class="box"><h2>Streamlit Frontend</h2><p>(Supervisor Chat, Message Check, Batch, History, Architecture)<br>active sub-agent aur tools screen par dikhata hai</p></div>
+  <div class="box"><h2>FastAPI Backend</h2><p>(/check, /chat, /agents, /history, /health)<br>Pydantic validation + structured errors</p></div>
+</div>
+<div class="arrow">⬇</div>
+
+<div class="supervisor">
+  <h2>Supervisor Agent</h2>
+  <div class="note">Har query classify karta hai, sahi sub-agent ko route karta hai, shared state mein progress track karta hai, aur final jawab decide karta hai</div>
+  <div class="agents">
+    <div class="agent blue"><h3>1. Message Intelligence Agent</h3><p>(message saaf karta hai, language, link, number, brand aur sensitive asks nikalta hai, URL risk check karta hai)</p><div class="tools">intake_tool<br>entity_extraction_tool<br>url_risk_tool</div></div>
+    <div class="arr">➡</div>
+    <div class="agent green"><h3>2. Fraud Detection Agent</h3><p>(26 fraud rules se evidence banata hai, Groq LLM context samajhta hai, Critic dono compare karta hai, final score banta hai)</p><div class="tools">rules_engine_tool<br>llm_analysis_tool<br>critic_tool · risk_scoring_tool</div></div>
+    <div class="arr">➡</div>
+    <div class="agent pink"><h3>3. Safety &amp; Report Agent</h3><p>(practical safety steps aur Roman Urdu report likhta hai, check history mein save karta hai)</p><div class="tools">safety_advisor_tool<br>report_writer_tool<br>history_writer_tool</div></div>
+    <div class="arr">➡</div>
+    <div class="agent grey"><h3>Conversation Agent</h3><p>(follow-up sawalon ka jawab memory se deta hai: why scam, ab kya karun, history)</p><div class="tools">memory_tool<br>history_reader_tool</div></div>
+  </div>
+  <div class="return">↩ Har sub-agent kaam karke control Supervisor ko wapas deta hai · Supervisor next step ya final answer decide karta hai</div>
+</div>
+
+<div class="arrow">⬇</div>
+<div class="bottom">
+  <div class="box small"><h2>Checkpointer Memory</h2><p>(thread_id se conversation yaad rehti hai, follow-up sawal pichle result se jawab pate hain)</p></div>
+  <div class="box small"><h2>SQLite History</h2><p>(checks ka record aur dashboard stats, full message save nahi hota)</p></div>
+  <div class="box small"><h2>Evaluation &amp; Tests</h2><p>(48 labelled local cases, supervisor + API + detection tests)</p></div>
+</div>
+<div class="foot">Muhammad Ubaid Idrees · Python for AI, Ashri Tech (NASTP) · Sir Owais Rehmani · github.com/Ubaidrees/scam-message-checker</div>
+</body></html>

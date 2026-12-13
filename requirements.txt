@@ -6,4 +6,5 @@ langgraph
 fastapi
 uvicorn
 pydantic
+httpx
 pytest

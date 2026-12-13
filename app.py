@@ -9,12 +9,25 @@ from __future__ import annotations
 import io
 import json
 import os
+import urllib.error
+import urllib.request
+import uuid
 
 import pandas as pd
 import streamlit as st
 
 from graph import check_message_with_graph
 from storage import history_stats, list_checks, save_check
+from supervisor import agent_directory, run_supervisor
+
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except Exception:
+    pass
+
+API_URL = os.getenv("API_URL", "").rstrip("/")
 
 st.set_page_config(
     page_title="ScamShield AI",
@@ -66,23 +79,88 @@ with st.sidebar:
     st.write("**Course:** Python for AI, Ashri Tech NASTP")
     st.write("**Instructor:** Sir Owais Rehmani")
     st.divider()
-    st.subheader("LangGraph agents")
-    for agent in [
-        "Intake Agent", "Entity Analyzer Agent", "URL Risk Agent",
-        "Rules Agent", "LLM Analysis Agent", "Critic Agent",
-        "Risk Scoring Agent", "Safety Advisor Agent", "Report Agent",
-    ]:
-        st.write(f"• {agent}")
-    try:
-        from dotenv import load_dotenv
-        load_dotenv()
-    except Exception:
-        pass
+    st.subheader("Supervisor + sub-agents")
+    directory = agent_directory()
+    st.write(f"**🧭 {directory['supervisor']['name']}**")
+    st.caption(directory["supervisor"]["role"])
+    for sub in directory["sub_agents"]:
+        st.write(f"**• {sub['name']}**")
+        st.caption("Tools: " + ", ".join(sub["tools"]))
+    st.divider()
+    if API_URL:
+        st.success(f"Backend mode: FastAPI connected ({API_URL})")
+    else:
+        st.info("Backend mode: direct local graph (API_URL set karein to FastAPI se chalega)")
     if os.getenv("GROQ_API_KEY"):
         st.success("LLM mode: live")
     else:
         st.warning("LLM mode: offline rules")
-    st.caption("Groq key ho to LLM node chalta hai. Key na ho to offline rules workflow complete report deta hai.")
+    st.caption("Groq key ho to LLM tool chalta hai. Key na ho to offline rules workflow complete report deta hai.")
+
+
+def api_post(path: str, payload: dict) -> dict:
+    request = urllib.request.Request(
+        f"{API_URL}{path}",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def run_check(message: str, thread_id: str, save_history: bool) -> dict:
+    """FastAPI backend when API_URL is set, otherwise the local graph.
+
+    The mode actually used is labelled in the result so the UI never
+    pretends the backend was called when it was not.
+    """
+    if API_URL:
+        try:
+            result = api_post(
+                "/check",
+                {"message": message, "thread_id": thread_id, "save_to_history": save_history},
+            )
+            result["backend_mode"] = f"FastAPI backend ({API_URL})"
+            return result
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            st.warning(f"FastAPI backend jawab nahi de raha ({type(exc).__name__}), local graph use kar raha hun.")
+    result = run_supervisor(message, thread_id=thread_id)
+    if save_history and result.get("verdict"):
+        save_check(message, result)
+    result["backend_mode"] = "Direct local LangGraph (FastAPI fallback)"
+    return result
+
+
+def route_chain(result: dict) -> str:
+    route = ["Supervisor Agent"]
+    for step in result.get("supervisor_trace", []):
+        for sub in agent_directory()["sub_agents"]:
+            if sub["name"] in step.get("detail", "") and sub["name"] not in route:
+                route.append(sub["name"])
+    if len(route) == 1 and result.get("active_subagent"):
+        route.append(result["active_subagent"])
+    return " → ".join(route)
+
+
+def show_routing(result: dict) -> None:
+    """Show which sub-agent/tool handled the request (capstone rubric)."""
+    trace = result.get("supervisor_trace", [])
+    if not trace:
+        return
+    st.subheader("🧭 Supervisor routing")
+    st.caption(f"Backend: {result.get('backend_mode', 'local')} | Thread: {result.get('thread_id', '')[:8]}")
+    route = ["Supervisor Agent"]
+    for step in trace:
+        detail = step.get("detail", "")
+        for sub in agent_directory()["sub_agents"]:
+            if sub["name"] in detail and sub["name"] not in route:
+                route.append(sub["name"])
+    st.write("**Route:** " + " → ".join(route))
+    for step in trace:
+        st.write(f"- **{step.get('decision', '')}:** {step.get('detail', '')}")
+    if result.get("tools_used"):
+        st.write("**Tools used:** " + ", ".join(f"`{tool}`" for tool in result["tools_used"]))
 
 
 def show_result(result: dict) -> None:
@@ -103,6 +181,7 @@ def show_result(result: dict) -> None:
     st.progress(score / 100)
     st.write(f"**Scam type:** {result.get('scam_type', 'Unknown')}")
     st.info(result.get("explanation", ""))
+    show_routing(result)
 
     left, right = st.columns(2)
     with left:
@@ -148,9 +227,87 @@ def show_result(result: dict) -> None:
     )
 
 
-check_tab, batch_tab, history_tab, architecture_tab = st.tabs(
-    ["🔎 Message Check", "📦 Batch Check", "📊 History Dashboard", "🧠 Architecture"]
+if "thread_id" not in st.session_state:
+    st.session_state.thread_id = uuid.uuid4().hex
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
+chat_tab, check_tab, batch_tab, history_tab, architecture_tab = st.tabs(
+    ["💬 Supervisor Chat", "🔎 Message Check", "📦 Batch Check", "📊 History Dashboard", "🧠 Architecture"]
 )
+
+with chat_tab:
+    # Demo deep-link (?demo=1) seeds a real supervisor conversation so the
+    # routing can be shown instantly in class, screenshots and the video.
+    if st.query_params.get("demo") and not st.session_state.chat_history:
+        for demo_prompt in [
+            "Main HBL security team se bol raha hun. Aap ka account band ho jayega. "
+            "Foran apna OTP aur PIN code bhejein bit.ly/hbl-verify",
+            "why is it a scam?",
+        ]:
+            st.session_state.chat_history.append({"role": "user", "content": demo_prompt})
+            if demo_prompt.startswith("Main HBL"):
+                demo_result = run_check(demo_prompt, st.session_state.thread_id, True)
+            elif API_URL:
+                demo_result = api_post("/chat", {"message": demo_prompt, "thread_id": st.session_state.thread_id})
+                demo_result["backend_mode"] = f"FastAPI backend ({API_URL})"
+            else:
+                demo_result = run_supervisor(demo_prompt, thread_id=st.session_state.thread_id)
+            demo_reply = demo_result.get("assistant_reply", "")
+            if demo_result.get("verdict"):
+                demo_reply = (
+                    f"**{demo_result['verdict']} | Risk score "
+                    f"{demo_result.get('score', 0)}/100**\n\n{demo_reply}"
+                )
+            st.session_state.chat_history.append({
+                "role": "assistant",
+                "content": demo_reply,
+                "routing": (
+                    f"Intent: {demo_result.get('intent', '')} | Route: "
+                    f"{route_chain(demo_result)} | Tools: "
+                    f"{', '.join(demo_result.get('tools_used', []))} | "
+                    f"Backend: {demo_result.get('backend_mode', 'direct local graph')}"
+                ),
+            })
+    st.write(
+        "Suspicious message paste karein ya follow-up poochein, jaise "
+        "**why is it a scam?** ya **ab kya karun?** Supervisor Agent har "
+        "query ko sahi sub-agent ko route karta hai aur thread memory "
+        "pichla result yaad rakhti hai."
+    )
+    for turn in st.session_state.chat_history:
+        with st.chat_message(turn["role"]):
+            st.write(turn["content"])
+            if turn.get("routing"):
+                st.caption(turn["routing"])
+    prompt = st.chat_input("Message paste karein ya sawal poochein...")
+    if prompt:
+        st.session_state.chat_history.append({"role": "user", "content": prompt})
+        with st.spinner("Supervisor Agent sub-agents ko route kar raha hai..."):
+            if API_URL:
+                try:
+                    chat_result = api_post(
+                        "/chat", {"message": prompt, "thread_id": st.session_state.thread_id}
+                    )
+                    backend = f"FastAPI ({API_URL})"
+                except (urllib.error.URLError, TimeoutError, ValueError):
+                    chat_result = run_supervisor(prompt, thread_id=st.session_state.thread_id)
+                    backend = "local fallback"
+            else:
+                chat_result = run_supervisor(prompt, thread_id=st.session_state.thread_id)
+                backend = "direct local graph"
+        reply = chat_result.get("assistant_reply", "")
+        if chat_result.get("verdict"):
+            reply = f"**{chat_result['verdict']} | Risk score {chat_result.get('score', 0)}/100**\n\n{reply}"
+        routing = (
+            f"Intent: {chat_result.get('intent', '')} | Route: "
+            f"{route_chain(chat_result)} | Tools: "
+            f"{', '.join(chat_result.get('tools_used', []))} | Backend: {backend}"
+        )
+        st.session_state.chat_history.append(
+            {"role": "assistant", "content": reply, "routing": routing}
+        )
+        st.rerun()
 
 with check_tab:
     sample_name = st.selectbox("Demo sample choose karein ya apna message likhein", ["Apna message", *SAMPLES.keys()])
@@ -166,11 +323,13 @@ with check_tab:
         if not message.strip():
             st.warning("Pehle message likhein.")
         else:
-            with st.spinner("Agents message analyse kar rahe hain..."):
-                result = check_message_with_graph(message)
-                if save_history:
-                    save_check(message, result)
-            show_result(result)
+            with st.spinner("Supervisor Agent sub-agents ko route kar raha hai..."):
+                result = run_check(message, st.session_state.thread_id, save_history)
+            if result.get("verdict"):
+                show_result(result)
+            else:
+                st.info(result.get("assistant_reply", ""))
+                show_routing(result)
 
 with batch_tab:
     st.write("Ek waqt mein kai messages check karein. Har line ek message hogi, ya CSV upload karein jismein `message` column ho.")
@@ -233,30 +392,30 @@ with history_tab:
 with architecture_tab:
     st.subheader("System architecture")
     st.code(
-        """User
+        """User (chat / message check)
   |
   v
-Streamlit UI / FastAPI
-  |
-  v
-LangGraph StateGraph
-  Intake -> Entity Analyzer -> URL Risk -> Rules
-                                      |
-                         Groq key? ---+--- yes -> LLM Analysis
-                                      |
-                                      no
-                                      v
-                         Critic -> Risk Scoring
-                                      |
-                         Safety Advisor -> Report
-  |
-  v
-SQLite history dashboard + JSON/CSV export""",
+Streamlit Frontend ---- API_URL set ho to ----> FastAPI Backend (Pydantic)
+  |                                                    |
+  +---- warna direct local graph (labelled) -----------+
+                                                       v
+                                              Supervisor Agent
+                                          (intent classify + routing)
+                          +--------------------+--------------------+
+                          v                    v                    v
+              Message Intelligence   Fraud Detection    Safety & Report
+              Intake, Entities,      Rules, LLM tool,   Advisor, Report,
+              URL Risk tools         Critic, Scoring    History writer
+                          +--------------------+--------------------+
+                                                       |
+                              Checkpointer memory (thread_id) + SQLite history""",
         language="text",
     )
     st.write(
-        "Rules engine transparent evidence deta hai. LLM engine context samajhta hai. "
-        "Critic agent dono ke ikhtilaf ko check karta hai, taake system jhooti certainty na dikhaye."
+        "Supervisor Agent har query classify karke sahi sub-agent ko route karta hai. "
+        "Rules engine transparent evidence deta hai, LLM tool context samajhta hai, "
+        "aur Critic dono ke ikhtilaf ko check karta hai, taake system jhooti certainty na dikhaye. "
+        "Follow-up sawal checkpointer memory se jawab pate hain."
     )
     st.warning(
         "Ye tool madad ke liye hai, pakki guarantee nahi. OTP, PIN aur password kabhi share na karein."
